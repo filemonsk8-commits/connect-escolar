@@ -5020,6 +5020,19 @@
                 alert('Para instalar: abra o menu do navegador (⋮) e escolha “Instalar Connect Escolar” ou “Instalar aplicativo”.');
             }
         }
+        // Na aba Vistos, Enter executa o mesmo comando do botão Salvar Notas.
+        // O botão continua disponível e a ação não envia formulário nem recarrega a página.
+        const areaVistos = document.getElementById('aba-v');
+        if (areaVistos) {
+            areaVistos.addEventListener('keydown', function(event) {
+                if (event.key !== 'Enter' || event.isComposing) return;
+                if (!event.target || !event.target.matches('.input-v')) return;
+                event.preventDefault();
+                const botaoSalvar = document.getElementById('btn-salvar-vistos');
+                if (botaoSalvar && !botaoSalvar.disabled) botaoSalvar.click();
+            });
+        }
+
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./service-worker.js').catch(erro => console.warn('Service Worker não registrado:', erro));
